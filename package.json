@@ -1,0 +1,8 @@
+{
+  "name": "mk-advisor-peak-reel",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

@@ -1,0 +1,798 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #F8FAFC;
+  font-family: 'Plus Jakarta Sans', 'Anek Gujarati', 'Noto Sans Gujarati', 'Inter', sans-serif;
+}
+
+#viewport {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #F8FAFC;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.guj-display {
+  font-family: 'Anek Gujarati', 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tabular {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Z-1: White Luxury Architectural Stage */
+#bg-white-luxury {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, #F1F5F9 100%);
+  pointer-events: none;
+}
+
+.dot-grid-ivory {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+#ambient-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 512px 620px, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0) 65%);
+  transition: none;
+}
+
+#ghost-watermark {
+  position: absolute;
+  left: 512px;
+  top: 790px;
+  transform: translate(-50%, -50%);
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 250px;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(15, 23, 42, 0.045);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  display: none;
+}
+
+/* Hardware Press Indicators */
+.hw-btn-left, .hw-btn-right {
+  position: absolute;
+  top: 430px;
+  z-index: 95;
+  padding: 12px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 900;
+  background: #0F172A;
+  color: #34D399;
+  border: 2px solid #34D399;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.75);
+  display: none;
+}
+.hw-btn-left { left: 10px; }
+.hw-btn-right { left: 880px; }
+
+#stickman-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+
+#fx-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Z-40: Top Anchor Rail (Locked Optical Axis center = 512px: 92 + 840/2 = 512) */
+#top-rail {
+  position: absolute;
+  top: 22px;
+  left: 92px;
+  width: 840px;
+  height: 270px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.phone-status-bar {
+  width: 810px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 14px 8px 14px;
+  color: #0F172A;
+}
+
+.dynamic-island {
+  margin-top: 2px;
+  background: #0F172A;
+  border-radius: 999px;
+  padding: 12px 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid rgba(239, 68, 68, 0.55);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.20);
+  color: #FFFFFF;
+}
+
+.docked-brand-pill {
+  margin-top: 12px;
+  width: 810px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 11px 24px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.screenshot-toast {
+  margin-top: 10px;
+  background: #0F766E;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 16px 36px rgba(15, 118, 110, 0.30);
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Z-20: Hero 3D Object Stage (Locked Center x = 512px) */
+#hero-stage {
+  position: absolute;
+  top: 248px;
+  left: 92px;
+  width: 840px;
+  height: 1030px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.scene-layer {
+  width: 840px;
+  padding: 16px 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* Act 1: White Luxury Frosted Uploader */
+.white-glass-uploader {
+  width: 810px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 28px;
+  padding: 28px 30px;
+  color: #0F172A;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.12), inset 0 1px 0 #FFFFFF;
+}
+
+/* Act 2: Thermal Printer & Imperfect Paper */
+.printer-slot {
+  width: 780px;
+  height: 36px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 48%, #475569 100%);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.printer-slit {
+  width: 710px;
+  height: 10px;
+  background: #0F172A;
+  border-radius: 6px;
+}
+
+.receipt-clip-window {
+  width: 710px;
+  overflow: hidden;
+  margin-top: -6px;
+  padding-bottom: 24px;
+  position: relative;
+}
+
+.thermal-receipt {
+  width: 680px;
+  margin: 0 auto;
+  background: #FAF7EE;
+  color: #1E293B;
+  padding: 22px 30px 26px 30px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18), inset 0 14px 20px -12px rgba(15, 23, 42, 0.18);
+  position: relative;
+  font-family: 'Inter', monospace;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid #E7E0CC;
+}
+
+.chai-stain {
+  position: absolute;
+  top: 14px;
+  right: 26px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 6px solid rgba(180, 83, 9, 0.14);
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.05) 35%, rgba(180, 83, 9, 0.11) 100%);
+  transform: rotate(-14deg) scale(1.05, 0.94);
+  pointer-events: none;
+}
+
+.wooden-stamp-handle {
+  position: absolute;
+  top: 110px;
+  left: 50%;
+  font-size: 62px;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 12;
+  filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.35));
+}
+
+.rubber-stamp-3d {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  border: 7px solid #DC2626;
+  background: rgba(254, 226, 226, 0.94);
+  color: #DC2626;
+  padding: 13px 32px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 48px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 16px 36px rgba(220, 38, 38, 0.34);
+  white-space: nowrap;
+  display: none;
+  z-index: 11;
+}
+
+/* Act 3A: Freeze HUD & Hero Reveal */
+.paused-hud {
+  position: absolute;
+  top: 8px;
+  background: #0F172A;
+  border: 1.5px solid #34D399;
+  color: #FFFFFF;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-shadow: -2px 0 rgba(239, 68, 68, 0.8), 2px 0 rgba(56, 189, 248, 0.8);
+  display: none;
+  z-index: 15;
+}
+
+.free-hero-reveal {
+  width: 810px;
+  background: linear-gradient(145deg, #064E3B, #0F766E);
+  border: 2.5px solid #34D399;
+  border-radius: 28px;
+  padding: 36px;
+  text-align: center;
+  color: #FFFFFF;
+  box-shadow: 0 28px 64px rgba(16, 185, 129, 0.30);
+}
+
+/* Act 3B: 3D Gujarat No.1 Hard-Marketing Showcase + Floating Coin */
+.guj-no1-stage-3d {
+  width: 560px;
+  height: 520px;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guj-no1-card-3d {
+  width: 520px;
+  height: 520px;
+  position: relative;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.guj-no1-halo {
+  position: absolute;
+  width: 410px;
+  height: 410px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.34) 0%, rgba(16, 185, 129, 0.14) 50%, rgba(255, 255, 255, 0) 74%);
+  transform: translateZ(-26px);
+  pointer-events: none;
+}
+
+.guj-no1-img {
+  width: 455px;
+  height: auto;
+  object-fit: contain;
+  transform: translateZ(34px);
+  filter: drop-shadow(0 28px 34px rgba(15, 23, 42, 0.24)) drop-shadow(0 8px 18px rgba(217, 119, 6, 0.28));
+  pointer-events: none;
+}
+
+.guj-no1-ribbon {
+  position: absolute;
+  bottom: 14px;
+  background: linear-gradient(90deg, #991B1B 0%, #DC2626 48%, #B45309 100%);
+  color: #FEF3C7;
+  border: 2px solid #FDE68A;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 18px 34px rgba(153, 27, 27, 0.35);
+  transform: translateZ(56px);
+}
+
+.coin-3d-mini {
+  width: 112px;
+  height: 112px;
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  transform-style: preserve-3d;
+  transform: translateZ(46px);
+  will-change: transform;
+}
+
+.coin-3d-wrap {
+  width: 390px;
+  height: 390px;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.coin-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Act 4A: Vault Pass */
+.vault-pass {
+  width: 810px;
+  border-radius: 30px;
+  padding: 30px 32px;
+  background: linear-gradient(135deg, #064E3B 0%, #0F766E 52%, #065F46 100%);
+  border: 2px solid rgba(110, 231, 183, 0.52);
+  box-shadow: 0 28px 60px rgba(6, 78, 59, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.vault-chip {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 15px 18px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #D1FAE5;
+  transform-style: preserve-3d;
+}
+
+/* Act 4B: Boarding Pass with Right Stub */
+.boarding-pass {
+  width: 810px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  position: relative;
+  overflow: visible;
+}
+
+.bp-main {
+  flex: 1;
+  border-radius: 26px 0 0 26px;
+  background: linear-gradient(155deg, #0F172A 0%, #1E293B 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  border-right: 3px dashed rgba(251, 191, 36, 0.65);
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.22);
+  color: #F8FAFC;
+  overflow: hidden;
+}
+
+.bp-tear-stub {
+  width: 112px;
+  border-radius: 0 26px 26px 0;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  border-left: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 14px 8px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.22);
+  transform-origin: top left;
+}
+
+.bp-row {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bp-badge {
+  color: #64748B;
+  font-weight: 900;
+  font-size: 18px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Act 4C: Brushed Metal Smart Card */
+.smart-card-3c {
+  width: 810px;
+  border-radius: 30px;
+  padding: 30px 32px;
+  background: linear-gradient(135deg, #27221E 0%, #3F342B 55%, #1C1917 100%);
+  border: 2px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 28px 60px rgba(28, 25, 23, 0.28);
+  color: #FEF3C7;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-3c-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -180px;
+  width: 360px;
+  background: linear-gradient(115deg, transparent 25%, rgba(253, 230, 138, 0.20) 50%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.emv-pulse-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 14px;
+  border: 2px solid #FBBF24;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.emv-row {
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 5px solid #92400E;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #E7E5E4;
+}
+
+/* Act 5: WhatsApp + Expanding Live Browser */
+.wa-typing-pill {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #0F766E;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.wa-bubble {
+  width: 780px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 26px 26px 26px 6px;
+  padding: 26px 30px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  color: #0F172A;
+}
+
+.wa-reply-bubble {
+  margin-top: 16px;
+  width: 780px;
+  background: linear-gradient(135deg, #065F46, #0F766E);
+  border: 1.5px solid #34D399;
+  border-radius: 26px 26px 6px 26px;
+  padding: 24px 28px;
+  color: #FFFFFF;
+  box-shadow: 0 20px 44px rgba(15, 118, 110, 0.26);
+  position: relative;
+}
+
+.wa-fire-react {
+  position: absolute;
+  right: 20px;
+  bottom: -18px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 24px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+.mini-browser {
+  width: 810px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 26px;
+  padding: 22px 26px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.14);
+}
+
+.browser-viewport {
+  margin-top: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+
+.browser-cta-btn {
+  width: 100%;
+  background: linear-gradient(90deg, #0F766E, #10B981);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/* Act 6: Brushed Titanium Contact Card + Copy Pings + Forward Tray */
+.titanium-card {
+  width: 810px;
+  border-radius: 30px;
+  padding: 28px 30px;
+  background: linear-gradient(145deg, #0F172A 0%, #1E293B 52%, #090D16 100%);
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 32px 72px rgba(15, 23, 42, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+}
+
+.office-authority-strip {
+  background: linear-gradient(135deg, rgba(180, 83, 9, 0.24) 0%, rgba(15, 23, 42, 0.55) 100%);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  border-radius: 18px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Act 7: Ved Mangukiya Editor Promotion 3D Card */
+.editor-promo-card {
+  width: 810px;
+  border-radius: 30px;
+  padding: 32px 34px;
+  background: linear-gradient(145deg, #090D16 0%, #172033 52%, #0F172A 100%);
+  border: 2px solid rgba(251, 191, 36, 0.52);
+  box-shadow: 0 34px 76px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  color: #F8FAFC;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.promo-contact-row {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 15px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.promo-icon-pill {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #FDE68A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.contact-row {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.copy-badge {
+  font-size: 18px;
+  font-weight: 900;
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 5px 11px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.forward-tray {
+  margin-top: 16px;
+  width: 810px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 22px;
+  padding: 16px 22px;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.fw-group {
+  background: #F1F5F9;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 10px 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fw-chk {
+  background: #CBD5E1;
+  color: #FFFFFF;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* Z-50: Stylish Gujarati Caption Track (Locked Center x = 512px) */
+#caption-track {
+  position: absolute;
+  top: 1296px;
+  left: 92px;
+  width: 840px;
+  height: 126px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.caption-pill {
+  max-width: 824px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 26px;
+  padding: 15px 30px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24);
+  text-align: center;
+  font-family: 'Anek Gujarati', 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.28;
+  color: #FFFFFF;
+}
+
+.hl-emerald {
+  color: #34D399;
+  display: inline-block;
+  transform: scale(1.06);
+  margin: 0 4px;
+}
+
+.hl-crimson {
+  color: #F87171;
+  display: inline-block;
+  transform: scale(1.06);
+  margin: 0 4px;
+}
+
+/* Z-52: Small Subtle Creator Credit Safely Above IG Danger Zone (1480px+) */
+.creator-tag {
+  position: absolute;
+  top: 1434px;
+  left: 92px;
+  width: 840px;
+  height: 28px;
+  z-index: 52;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.56);
+  letter-spacing: 0.04em;
+}
+
+#shutter-flash {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  opacity: 0;
+  z-index: 90;
+  pointer-events: none;
+}

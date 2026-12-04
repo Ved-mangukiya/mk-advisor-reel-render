@@ -1,0 +1,9 @@
+node_modules/
+audio/
+audit/
+frames/
+*.mp4
+*.wav
+qa_report.json
+cloud_chunks/
+!master_audio.m4a

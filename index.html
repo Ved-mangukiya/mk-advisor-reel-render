@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>M&amp;K Advisor — Surat &amp; Gujarat 12th/College Peak Reel (60s @ 60fps)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Gujarati:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <!-- Z-1: White Luxury Architectural Stage -->
+    <div id="bg-white-luxury">
+      <div class="dot-grid-ivory"></div>
+      <div id="ambient-tint"></div>
+    </div>
+    <div id="ghost-watermark">2019</div>
+
+    <!-- Hardware Button Indicators (Act 6 OS Screenshot Stunt) -->
+    <div id="hw-btn-vol" class="hw-btn-left">VOL ▲</div>
+    <div id="hw-btn-pwr" class="hw-btn-right">⏻ PWR</div>
+
+    <!-- Canvas Layers: VFX Particles + Stickman V3 Physics Engine -->
+    <canvas id="stickman-canvas" width="1080" height="1920"></canvas>
+    <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+    <!-- Z-40: Unified Top Anchor Rail (Locked Center x = 512px) -->
+    <div id="top-rail">
+      <!-- Live Fake Phone Status Bar (y = 20px) -->
+      <div id="phone-status-bar" class="phone-status-bar">
+        <span class="tabular" id="sb-time" style="font-weight:800;font-size:17px;">9:41</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="sb-signal" class="tabular" style="font-weight:800;font-size:15px;padding:2px 8px;border-radius:6px;background:rgba(15,23,42,0.08);color:#0F172A;">
+            ▐▐▐ 5G
+          </span>
+          <span id="sb-battery" class="tabular" style="font-weight:800;font-size:15px;color:#0F172A;">
+            🔋 14%
+          </span>
+        </div>
+      </div>
+
+      <!-- Dynamic Island -->
+      <div id="dynamic-island" class="dynamic-island">
+        <span id="di-dot" style="width:12px;height:12px;border-radius:50%;background:#EF4444;display:inline-block;"></span>
+        <span id="di-text" class="tabular" style="font-size:20px;font-weight:800;letter-spacing:0.02em;">
+          ⚠️ SURAT 12TH &amp; COLLEGE DEADLINE • 11:58 PM
+        </span>
+      </div>
+
+      <!-- Docked M&K Advisor Luxury Header Pill -->
+      <div id="docked-brand" class="docked-brand-pill">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <img src="./assets/mk-advisor-logo.png" alt="M&amp;K Advisor" style="width:46px;height:46px;object-fit:contain;" />
+          <div>
+            <div style="font-weight:800;font-size:22px;color:#0F172A;line-height:1.1;">M&amp;K Advisor • ગુજરાત NO.1</div>
+            <div class="tabular" style="font-size:14px;font-weight:700;color:#475569;">Since 2019 • ૧૦૦% વિના મૂલ્યે (Free of Cost)</div>
+          </div>
+        </div>
+        <div class="tabular" style="background:#ECFDF5;border:1.5px solid #10B981;color:#0F766E;padding:7px 17px;border-radius:999px;font-weight:900;font-size:19px;">
+          ₹0 • વિના મૂલ્યે
+        </div>
+      </div>
+
+      <div id="screenshot-toast" class="screenshot-toast">
+        <span>📸 Screenshot Saved to Gallery</span>
+        <span>✓</span>
+      </div>
+    </div>
+
+    <!-- Z-20: Hero 3D Object Stage (Locked Center x = 512px) -->
+    <div id="hero-stage">
+      <!-- ACT 1: White Premium Frosted Uploader + Deep-Fried Photo + Expiry + OTP Toast -->
+      <div id="act-1a" class="scene-layer">
+        <div class="white-glass-uploader" id="uploader-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span class="tabular" style="font-size:16px;font-weight:800;color:#DC2626;letter-spacing:0.06em;">SURAT • 12TH &amp; COLLEGE PORTAL</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="session-countdown" class="tabular" style="background:#FEF2F2;border:1px solid #FCA5A5;color:#DC2626;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:800;">
+                Session expires: 00:05
+              </span>
+              <span id="uploader-badge" class="tabular" style="background:#0F172A;color:#FFFFFF;padding:4px 12px;border-radius:999px;font-size:15px;font-weight:800;">
+                11:58:52 PM
+              </span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:20px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:20px;padding:18px;">
+            <!-- Progressive Deep-Fried Passport Photo SVG -->
+            <div id="photo-preview-box" style="width:86px;height:102px;border-radius:14px;background:#DBEAFE;border:2px solid #94A3B8;position:relative;overflow:hidden;flex-shrink:0;">
+              <svg id="passport-svg" width="86" height="102" viewBox="0 0 86 102">
+                <rect width="86" height="102" fill="#E0F2FE"/>
+                <circle cx="43" cy="37" r="17" fill="#334155"/>
+                <circle cx="38" cy="35" r="2" fill="#FFFFFF"/>
+                <circle cx="48" cy="35" r="2" fill="#FFFFFF"/>
+                <path d="M14 96 C14 62, 72 62, 72 96 Z" fill="#1E3A8A"/>
+              </svg>
+              <!-- Pixelation / Artifact Blocks Overlay when deep-fried -->
+              <div id="photo-pixel-overlay" style="position:absolute;inset:0;display:none;background-image:linear-gradient(45deg,rgba(15,23,42,0.22) 25%,transparent 25%,transparent 75%,rgba(15,23,42,0.22) 75%),linear-gradient(45deg,rgba(239,68,68,0.22) 25%,transparent 25%,transparent 75%,rgba(239,68,68,0.22) 75%);background-size:14px 14px;background-position:0 0,7px 7px;"></div>
+              <span id="photo-kb-tag" class="tabular" style="position:absolute;bottom:3px;left:3px;right:3px;text-align:center;font-size:11px;font-weight:900;background:#0F172A;color:#FFFFFF;border-radius:5px;padding:1px 0;">2.4 MB</span>
+            </div>
+
+            <div style="flex:1;min-width:0;">
+              <div id="photo-filename" class="tabular" style="font-size:23px;font-weight:800;color:#0F172A;">photo.jpg</div>
+              <div class="tabular" id="uploader-size-msg" style="font-size:19px;font-weight:700;color:#475569;margin-top:5px;">
+                Compressing for MYSY Portal (Max 20.0 KB)...
+              </div>
+              <div style="height:14px;background:#E2E8F0;border-radius:999px;margin-top:12px;overflow:hidden;">
+                <div id="uploader-bar" style="height:100%;width:12%;background:linear-gradient(90deg,#0284C7,#2563EB);border-radius:999px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="otp-toast" style="margin-top:12px;background:#FFFBEB;border:1px solid #FCD34D;color:#92400E;border-radius:12px;padding:8px 16px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+            <span>⏱️ OTP Expired — Sent 47 mins ago</span>
+            <span class="tabular" style="color:#B45309;">RETRY #9</span>
+          </div>
+
+          <div id="uploader-error-banner" style="margin-top:14px;background:#FEF2F2;border:2px solid #EF4444;border-radius:16px;padding:13px 18px;display:none;align-items:center;justify-content:space-between;">
+            <span class="tabular" style="font-size:21px;font-weight:900;color:#B91C1C;">REJECTED: Max 20.0 KB (Yours: 20.1 KB)</span>
+            <span class="tabular" style="font-size:18px;font-weight:900;color:#FFFFFF;background:#DC2626;padding:5px 12px;border-radius:8px;">503 DOWN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 2 & 3A: Shree Jugadu Cyber Cafe Receipt, Chai Stain, Stamp Slam, Matrix Freeze & Character Slice -->
+      <div id="act-1b" class="scene-layer">
+        <div id="paused-hud" class="paused-hud">⏸ 00:18:54 • TIMELINE PAUSED</div>
+        <div id="printer-slot" class="printer-slot">
+          <div class="printer-slit"></div>
+        </div>
+        <div id="receipt-window" class="receipt-clip-window">
+          <div id="thermal-receipt" class="thermal-receipt">
+            <!-- Subtle Circular Chai-Cup Stain (top right) -->
+            <div class="chai-stain"></div>
+            <div style="text-align:center;border-bottom:2px dashed #94A3B8;padding-bottom:10px;margin-bottom:10px;position:relative;z-index:2;">
+              <div style="font-weight:900;font-size:26px;letter-spacing:0.04em;color:#0F172A;">SHREE JUGADU CYBER CAFE</div>
+              <div class="mono" style="font-size:13px;color:#475569;margin-top:3px;font-weight:700;">
+                GSTIN: TRUST-ME-BRO • TIME: 11:59 PM (LAST DATE)
+              </div>
+              <div class="mono" style="font-size:13px;color:#64748B;font-weight:700;">
+                OPERATOR: CHINTU BHAI • SURAT DESK #2
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:21px;font-weight:700;position:relative;z-index:2;">
+              <div style="display:flex;justify-content:space-between;"><span>Online Form (2 Clicks)</span><span>₹400</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Photo 20KB Jadu-Tona</span><span>₹200</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>"Kaka nu Server" VIP Quota</span><span>₹500</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>A/C Hawa &amp; Plastic Chair</span><span>₹300</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Last-Minute Panic Tax</span><span>₹600</span></div>
+            </div>
+            <div style="border-top:2px dashed #64748B;margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+              <span style="font-size:26px;font-weight:900;">TOTAL BILL</span>
+              <span id="receipt-total" class="tabular" style="font-size:44px;font-weight:900;color:#DC2626;">₹2,000</span>
+            </div>
+            <svg width="680" height="14" viewBox="0 0 680 14" style="position:absolute;left:0;bottom:-13px;">
+              <polygon fill="#FAF7EE" points="0,0 17,14 34,0 51,14 68,0 85,14 102,0 119,14 136,0 153,14 170,0 187,14 204,0 221,14 238,0 255,14 272,0 289,14 306,0 323,14 340,0 357,14 374,0 391,14 408,0 425,14 442,0 459,14 476,0 493,14 510,0 527,14 544,0 561,14 578,0 595,14 612,0 629,14 646,0 663,14 680,0"/>
+            </svg>
+          </div>
+          <!-- 3D Wooden Stamp + Ink Mark -->
+          <div id="wooden-stamp-handle" class="wooden-stamp-handle">🪵</div>
+          <div id="rubber-stamp" class="rubber-stamp-3d">LUTAI GAYA 💸</div>
+        </div>
+
+        <div id="slice-container" style="position:relative;width:680px;height:440px;display:none;overflow:visible;">
+          <div id="slice-top" class="thermal-receipt" style="position:absolute;inset:0;clip-path:polygon(0 0, 100% 0, 100% 42%, 0 68%);"></div>
+          <div id="slice-bottom" class="thermal-receipt" style="position:absolute;inset:0;clip-path:polygon(0 68%, 100% 42%, 100% 100%, 0 100%);"></div>
+          <div id="laser-line" style="position:absolute;left:-40px;right:-40px;top:54%;height:6px;background:#34D399;box-shadow:0 0 24px #10B981, 0 0 48px #34D399;transform:rotate(-11deg);transform-origin:left center;"></div>
+          <svg id="laser-cursor" width="52" height="52" viewBox="0 0 24 24" style="position:absolute;z-index:20;filter:drop-shadow(0 6px 14px rgba(16,185,129,0.85));">
+            <path d="M4 2L20 11L13 13.5L10.5 20.5L4 2Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Holographic Gujarati Hero Reveal ("વિના મૂલ્યે અમે ભરીશું તમારું ફોર્મ!") -->
+        <div id="free-hero-reveal" class="free-hero-reveal" style="display:none;">
+          <div class="tabular" style="font-size:19px;font-weight:800;letter-spacing:0.1em;color:#A7F3D0;">GUJARAT NO.1 • 12TH &amp; COLLEGE</div>
+          <div class="guj-display" style="font-size:48px;font-weight:800;margin-top:10px;line-height:1.24;">
+            વિના મૂલ્યે અમે ભરીશું તમારું ફોર્મ!
+          </div>
+          <div class="tabular" style="display:inline-block;margin-top:16px;background:#FFFFFF;color:#0F766E;padding:10px 28px;border-radius:999px;font-size:27px;font-weight:900;">
+            ૧૦૦% વિના મૂલ્યે • FREE OF COST
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 3B: 3D GUJARAT NO.1 HARD-MARKETING SHOWCASE + ORBITAL RING -->
+      <div id="act-2b" class="scene-layer">
+        <div class="guj-no1-stage-3d">
+          <div id="guj-no1-card-3d" class="guj-no1-card-3d">
+            <div class="guj-no1-halo"></div>
+            <svg id="coin-orbital-ring" width="520" height="520" viewBox="0 0 520 520" style="position:absolute;inset:0;pointer-events:none;transform:translateZ(8px);">
+              <defs>
+                <path id="orbital-path" d="M 260,260 m -228,0 a 228,228 0 1,1 456,0 a 228,228 0 1,1 -456,0" />
+              </defs>
+              <text fill="#B45309" font-size="18" font-weight="900" letter-spacing="3.8" font-family="Inter, sans-serif">
+                <textPath href="#orbital-path">GUJARAT NO.1 • TRUSTED SINCE 2019 • ૧૦૦% વિના મૂલ્યે •</textPath>
+              </text>
+            </svg>
+            <img src="./assets/gujarat-no1.png" alt="Gujarat No. 1" class="guj-no1-img" />
+            <div id="coin-3d-wrap" class="coin-3d-mini"></div>
+            <div class="guj-no1-ribbon">🏆 GUJARAT'S NO.1 • FREE OF COST</div>
+          </div>
+        </div>
+        <div id="coin-subtitle" style="margin-top:18px;text-align:center;">
+          <div style="font-size:35px;font-weight:900;color:#0F172A;">M&amp;K Advisor • <span id="year-counter" class="tabular" style="color:#0F766E;">2019 → 2026</span></div>
+          <div class="tabular" style="font-size:22px;font-weight:800;color:#B45309;margin-top:6px;">ગુજરાતનું નંબર ૧ • ૧૦૦% વિના મૂલ્યે હેલ્પડેસ્ક</div>
+        </div>
+      </div>
+
+      <!-- ACT 4A (Pillar 01): Interactive Emerald Scholarship Vault + Piggy Bank Counter -->
+      <div id="act-3a" class="scene-layer">
+        <div class="vault-pass" id="vault-pass-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <span class="tabular" style="font-size:17px;font-weight:800;letter-spacing:0.08em;color:#A7F3D0;">PILLAR 01 • SCHOLARSHIP VAULT</span>
+            <div id="vault-dial" style="width:44px;height:44px;border-radius:50%;border:3px dashed #34D399;display:flex;align-items:center;justify-content:center;font-size:20px;">🔓</div>
+          </div>
+          <div class="guj-display" style="font-size:36px;font-weight:800;margin-bottom:16px;">12th &amp; College Scholarships</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="vault-chip" id="vc-1">✓ MYSY Scholarship</div>
+            <div class="vault-chip" id="vc-2">✓ Digital Gujarat</div>
+            <div class="vault-chip" id="vc-3">✓ NSP Portal</div>
+            <div class="vault-chip" id="vc-4">✓ 11-12 Sci Tuition</div>
+          </div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-direction:column;">
+              <span class="tabular" style="font-size:20px;font-weight:700;color:#FDE68A;text-decoration:line-through;">₹1,500 Agent Fee</span>
+              <span id="piggy-saved" class="tabular" style="font-size:20px;font-weight:900;color:#A7F3D0;">🐷 SAVED: ₹500</span>
+            </div>
+            <span id="split-flap-price" class="tabular" style="background:#022C22;color:#34D399;border:1.5px solid #34D399;padding:9px 20px;border-radius:14px;font-size:30px;font-weight:900;">₹1,500</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 4B (Pillar 02): Tearable VIP Boarding Pass + Laser Scanner + Right Perforated Stub -->
+      <div id="act-3b" class="scene-layer">
+        <div class="boarding-pass" id="boarding-pass-card">
+          <div class="bp-main">
+            <div style="padding:20px 26px;border-bottom:2px dashed rgba(251,191,36,0.35);display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="tabular" style="font-size:14px;font-weight:800;color:#FBBF24;letter-spacing:0.06em;">PILLAR 02 • GATE: 00 (વિના મૂલ્યે) • FREE OF COST</div>
+                <div class="tabular" style="font-size:29px;font-weight:900;margin-top:4px;">SURAT 12TH &nbsp;✈&nbsp; DREAM COLLEGE</div>
+              </div>
+              <div class="tabular" style="background:rgba(16,185,129,0.2);border:1px solid #34D399;color:#34D399;padding:7px 14px;border-radius:12px;font-size:17px;font-weight:800;">
+                CONFIRMED
+              </div>
+            </div>
+            <div style="padding:20px 26px;display:flex;flex-direction:column;gap:11px;position:relative;">
+              <div id="scanner-bar" style="position:absolute;left:0;right:0;top:0;height:5px;background:#34D399;box-shadow:0 0 22px #10B981, 0 0 40px #34D399;opacity:0;"></div>
+              <div class="bp-row">
+                <span style="font-size:24px;font-weight:800;">College Admission (VNSGU / GTU)</span>
+                <span class="tabular bp-badge" id="bp-1">APPROVED ✓</span>
+              </div>
+              <div class="bp-row">
+                <span style="font-size:24px;font-weight:800;">RTE (Right to Education) Form</span>
+                <span class="tabular bp-badge" id="bp-2">APPROVED ✓</span>
+              </div>
+              <div class="bp-row">
+                <span style="font-size:24px;font-weight:800;">Jawahar Navodaya Info &amp; Form</span>
+                <span class="tabular bp-badge" id="bp-3">APPROVED ✓</span>
+              </div>
+            </div>
+          </div>
+          <!-- Perforated Tearable Right Barcode Stub -->
+          <div id="bp-tear-stub" class="bp-tear-stub">
+            <span class="mono" style="writing-mode:vertical-rl;font-size:13px;font-weight:800;color:#FBBF24;letter-spacing:0.12em;">SEAT • વિના મૂલ્યે</span>
+            <svg width="36" height="150" viewBox="0 0 36 150">
+              <g fill="#E2E8F0">
+                <rect x="2" y="4" width="32" height="5"/><rect x="2" y="13" width="32" height="2"/>
+                <rect x="2" y="19" width="32" height="7"/><rect x="2" y="30" width="32" height="3"/>
+                <rect x="2" y="38" width="32" height="6"/><rect x="2" y="49" width="32" height="2"/>
+                <rect x="2" y="55" width="32" height="8"/><rect x="2" y="68" width="32" height="3"/>
+                <rect x="2" y="76" width="32" height="5"/><rect x="2" y="86" width="32" height="4"/>
+                <rect x="2" y="95" width="32" height="7"/><rect x="2" y="107" width="32" height="2"/>
+                <rect x="2" y="114" width="32" height="6"/><rect x="2" y="125" width="32" height="3"/>
+                <rect x="2" y="134" width="32" height="5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 4C (Pillar 03): Brushed Metal Smart Card with Gyro Specular Sweep & Gold EMV Pulses -->
+      <div id="act-3c" class="scene-layer">
+        <div class="smart-card-3c" id="smart-card-3c">
+          <div id="card-3c-sheen" class="card-3c-sheen"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:relative;z-index:2;">
+            <div style="position:relative;">
+              <div id="emv-pulse-ring" class="emv-pulse-ring"></div>
+              <svg width="68" height="52" viewBox="0 0 68 52">
+                <rect x="1" y="1" width="66" height="50" rx="10" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/>
+                <line x1="22" y1="1" x2="22" y2="51" stroke="#78350F" stroke-width="2"/>
+                <line x1="46" y1="1" x2="46" y2="51" stroke="#78350F" stroke-width="2"/>
+                <line x1="1" y1="26" x2="67" y2="26" stroke="#78350F" stroke-width="2"/>
+                <rect x="24" y="14" width="20" height="24" rx="4" fill="#FBBF24" stroke="#78350F" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="tabular" style="font-size:17px;font-weight:800;letter-spacing:0.08em;color:#FBBF24;">PILLAR 03 • FAMILY &amp; CAREER CIRCUIT</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;position:relative;z-index:2;">
+            <div class="emv-row guj-display" id="emv-row-1">🌸 વ્હાલી દીકરી &amp; કુંવરબાઈનું મામેરું</div>
+            <div class="emv-row guj-display" id="emv-row-2">💍 દિવ્યાંગ લગ્ન સહાય (ફોર્મ + માહિતી)</div>
+            <div class="emv-row guj-display" id="emv-row-3">🏦 Bank Forms, Job Forms &amp; PF Services</div>
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+            <span class="tabular" style="font-size:18px;font-weight:800;color:#FCD34D;">GUJARAT NO.1 • FREE OF COST</span>
+            <span class="tabular" style="background:#0F766E;color:#FFFFFF;padding:8px 18px;border-radius:999px;font-size:19px;font-weight:900;">૧૦૦% વિના મૂલ્યે</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 5: Authentic Gujarati WhatsApp Doubt + Reply Morphing into Unfolding Mini-Browser -->
+      <div id="act-4" class="scene-layer">
+        <div id="wa-stage" style="display:flex;flex-direction:column;align-items:center;width:100%;">
+          <div id="wa-typing-pill" class="wa-typing-pill">~ Skeptical Dost (Surat) typing <span class="dots">•••</span></div>
+          <div id="wa-bubble-in" class="wa-bubble" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:17px;font-weight:800;color:#0F766E;">~ Skeptical Dost (Surat)</span>
+              <span class="tabular" style="font-size:15px;font-weight:700;color:#64748B;">11:59 PM <span style="color:#38BDF8;">✓✓</span></span>
+            </div>
+            <div class="guj-display" style="font-size:35px;font-weight:800;line-height:1.3;">
+              &ldquo;અંદરથી કોઈ હિડન ચાર્જ તો નહીં હોય ને? 🤨&rdquo;
+            </div>
+          </div>
+          <div id="wa-bubble-reply" class="wa-reply-bubble" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:17px;font-weight:800;color:#A7F3D0;">M&amp;K Advisor ✓</span>
+              <span class="tabular" style="font-size:15px;font-weight:700;color:#A7F3D0;">12:00 AM ✓✓</span>
+            </div>
+            <div class="guj-display" style="font-size:29px;font-weight:800;line-height:1.3;">
+              ફોર્મ પણ વિના મૂલ્યે + સાચી સલાહ પણ Free of Cost! Zero Hidden Charge 🫡
+            </div>
+            <div id="wa-fire-react" class="wa-fire-react">🔥</div>
+          </div>
+        </div>
+
+        <div id="browser-stage" class="mini-browser" style="display:none;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <span style="width:14px;height:14px;border-radius:50%;background:#EF4444;display:inline-block;"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#F59E0B;display:inline-block;"></span>
+            <span style="width:14px;height:14px;border-radius:50%;background:#10B981;display:inline-block;"></span>
+            <span class="tabular" style="margin-left:10px;font-size:14px;font-weight:700;color:#64748B;">Safari • Verified SSL</span>
+          </div>
+          <div style="background:#F1F5F9;border:2px solid #CBD5E1;border-radius:16px;padding:15px 20px;display:flex;align-items:center;gap:14px;">
+            <span style="font-size:24px;">🔒</span>
+            <span id="typed-url" class="tabular" style="font-size:32px;font-weight:800;color:#0F172A;"></span>
+            <span id="url-caret" style="width:3px;height:30px;background:#0F766E;display:inline-block;"></span>
+          </div>
+          <div style="height:5px;background:#E2E8F0;border-radius:999px;margin-top:12px;overflow:hidden;">
+            <div id="browser-load-bar" style="height:100%;width:0%;background:#10B981;"></div>
+          </div>
+          <!-- Expanding Live Mini Homepage Wireframe -->
+          <div id="browser-viewport" class="browser-viewport">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="./assets/mk-advisor-logo.png" alt="" style="width:34px;height:34px;object-fit:contain;" />
+                <span style="font-weight:900;font-size:20px;color:#0F172A;">M&amp;K Advisor Portal</span>
+              </div>
+              <span class="tabular" style="background:#DCFCE7;color:#15803D;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;">● વિના મૂલ્યે • LIVE</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px;text-align:center;font-size:15px;font-weight:800;color:#334155;">12 Free-of-Cost Forms</div>
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px;text-align:center;font-size:15px;font-weight:800;color:#334155;">₹0 • વિના મૂલ્યે</div>
+              <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:8px;text-align:center;font-size:15px;font-weight:800;color:#334155;">Gujarat No. 1</div>
+            </div>
+            <div id="browser-cta-btn" class="browser-cta-btn">CONTACT HELPDESK →</div>
+            <svg id="browser-cursor" width="32" height="32" viewBox="0 0 24 24" style="position:absolute;right:80px;bottom:14px;">
+              <path d="M4 2L20 11L13 13.5L10.5 20.5L4 2Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 6: Office-Only Brushed Titanium Contact Card + Gujarat No.1 Authority + Share Tray -->
+      <div id="act-5" class="scene-layer">
+        <div class="titanium-card" id="titanium-card">
+          <div id="titanium-inner">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <img src="./assets/mk-advisor-logo.png" alt="M&amp;K Advisor" style="width:54px;height:54px;object-fit:contain;background:#FAF9F6;border-radius:12px;padding:4px;" />
+                <div>
+                  <div style="font-weight:900;font-size:27px;color:#FFFFFF;">M&amp;K ADVISOR</div>
+                  <div class="tabular" style="font-size:15px;font-weight:800;color:#FBBF24;">🏆 GUJARAT NO.1 • SINCE 2019</div>
+                </div>
+              </div>
+              <div class="tabular" style="background:rgba(52,211,153,0.16);border:1px solid #34D399;color:#34D399;padding:8px 16px;border-radius:999px;font-weight:900;font-size:18px;">
+                વિના મૂલ્યે • FREE OF COST
+              </div>
+            </div>
+
+            <!-- Gujarat No. 1 Authority Banner + Single Office Helpdesk Hero Row -->
+            <div class="office-authority-strip">
+              <img src="./assets/gujarat-no1.png" alt="Gujarat No.1" style="width:94px;height:70px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(251,191,36,0.35));" />
+              <div style="flex:1;">
+                <div class="guj-display" style="font-size:22px;font-weight:900;color:#FDE68A;">ગુજરાતનું નંબર ૧ વિદ્યાર્થી હેલ્પડેસ્ક</div>
+                <div class="tabular" style="font-size:15px;font-weight:700;color:#CBD5E1;margin-top:2px;">All 12 Scholarship, Admission &amp; Welfare Forms • ₹0 Cost</div>
+              </div>
+            </div>
+
+            <div class="contact-row office-hero-row" id="crow-3" style="margin-top:14px;border-color:rgba(52,211,153,0.55);background:rgba(16,185,129,0.12);">
+              <div>
+                <div style="font-size:28px;font-weight:900;color:#FFFFFF;">M&amp;K Office Helpdesk</div>
+                <div class="guj-display" style="font-size:20px;color:#A7F3D0;font-weight:800;">ઓફીસ હેલ્પડેસ્ક • સીધો સંપર્ક</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div class="tabular" style="font-size:40px;font-weight:900;color:#34D399;letter-spacing:0.02em;">90996 55699</div>
+                <span class="copy-badge" id="cp-3">❐</span>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;background:#0F766E;border-radius:18px;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;">
+              <span class="tabular" style="font-size:30px;font-weight:900;color:#FFFFFF;">🌐 mkadvisor.in</span>
+              <span class="tabular" style="font-size:19px;font-weight:800;color:#A7F3D0;">FREE OF COST • SCREENSHOT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upgrade: Relatable 3-Group WhatsApp Forward Tray + Flying Paper Plane -->
+        <div id="forward-tray" class="forward-tray" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px;">
+            <span class="tabular" style="font-size:18px;font-weight:900;color:#0F172A;">SHARE GUJARAT NO.1 HELPDESK • SAVE ₹2,000</span>
+            <svg id="paper-plane-svg" width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" fill="#10B981" stroke="#0F766E" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:100%;">
+            <div class="fw-group" id="fw-1">🎓 College Backbenchers <span class="fw-chk" id="fwc-1">✓</span></div>
+            <div class="fw-group" id="fw-2">👨‍👩‍👧‍👦 Family Group <span class="fw-chk" id="fwc-2">✓</span></div>
+            <div class="fw-group" id="fw-3">📚 Tuition / Hostel <span class="fw-chk" id="fwc-3">✓</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 7: VED MANGUKIYA EDITOR PROMOTION 3D SHOWCASE -->
+      <div id="act-6" class="scene-layer">
+        <div class="editor-promo-card" id="editor-promo-card">
+          <div id="promo-sheen" class="card-3c-sheen"></div>
+          <div id="promo-inner" style="position:relative;z-index:2;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <span class="tabular" style="background:rgba(251,191,36,0.16);border:1px solid #FBBF24;color:#FDE68A;padding:6px 16px;border-radius:999px;font-size:15px;font-weight:900;letter-spacing:0.08em;">
+                🎬 REEL EDITED &amp; CRAFTED BY
+              </span>
+              <span class="tabular" style="font-size:15px;font-weight:800;color:#34D399;">3D MOTION • AI REELS</span>
+            </div>
+
+            <div style="font-size:46px;font-weight:900;color:#FFFFFF;line-height:1.12;letter-spacing:-0.02em;">
+              Ved Mangukiya
+            </div>
+            <div class="guj-display" style="font-size:24px;font-weight:700;color:#CBD5E1;margin-top:8px;">
+              આવી જ પ્રીમિયમ રીલ્સ અને વધુ એડિટિંગ માટે સંપર્ક કરો!
+            </div>
+            <div class="tabular" style="font-size:17px;font-weight:700;color:#94A3B8;margin-top:4px;">
+              For Editing Reels Like This &amp; Many More — Contact Now
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+              <div class="promo-contact-row" id="promo-phone-row">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <span class="promo-icon-pill">📞</span>
+                  <div>
+                    <div class="tabular" style="font-size:13px;font-weight:800;color:#94A3B8;letter-spacing:0.06em;">MOBILE / WHATSAPP</div>
+                    <div class="tabular" style="font-size:34px;font-weight:900;color:#FDE68A;">98258 81172</div>
+                  </div>
+                </div>
+                <span class="copy-badge" id="promo-cp-1" style="background:rgba(251,191,36,0.18);color:#FDE68A;">CALL NOW</span>
+              </div>
+
+              <div class="promo-contact-row" id="promo-email-row">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <span class="promo-icon-pill" style="background:rgba(52,211,153,0.16);color:#34D399;">✉️</span>
+                  <div>
+                    <div class="tabular" style="font-size:13px;font-weight:800;color:#94A3B8;letter-spacing:0.06em;">EMAIL FOR BOOKINGS</div>
+                    <div class="tabular" style="font-size:25px;font-weight:800;color:#FFFFFF;">vedmangukiya05@gmail.com</div>
+                  </div>
+                </div>
+                <span class="copy-badge" id="promo-cp-2" style="background:rgba(52,211,153,0.18);color:#34D399;">EMAIL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Z-50: Stylish Gujarati Caption Track (Locked Center x = 512px) -->
+    <div id="caption-track">
+      <div id="caption-pill" class="caption-pill"></div>
+    </div>
+
+    <!-- Z-52: Creator Credit Byline (Safe above Y = 1480px IG Danger Zone) -->
+    <div id="creator-tag" class="creator-tag">
+      <span>Edit • <strong>Ved Mangukiya</strong> • 98258 81172</span>
+    </div>
+
+    <!-- White Camera Shutter Flash -->
+    <div id="shutter-flash"></div>
+  </div>
+
+  <script src="./stickman_v3.js"></script>
+  <script src="./scene.js"></script>
+</body>
+</html>
